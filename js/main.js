@@ -6,10 +6,17 @@
 
   function safeGetLang() {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("lang");
+      if (q && TRANSLATIONS[q]) return q;
+    } catch (_) {}
+
+    try {
       const saved = localStorage.getItem("zernofry-lang");
       if (saved && TRANSLATIONS[saved]) return saved;
     } catch (_) {}
-    return "en";
+
+    return "de";
   }
 
   function safeSaveLang(lang) {
@@ -22,9 +29,11 @@
   let currentPackVariant = "frying";
   let currentModalType = null;
 
+  // 8 оригінальних форматів із вирівняними висотами для каністр
   const packagingFormats = [
     {
-      volume: "810 ml",
+      amount: "810",
+      unitKey: "pack.unit.ml",
       typeKey: "pack.type.pet",
       useKey: "pack.use.retail",
       height: 185,
@@ -36,10 +45,11 @@
       },
     },
     {
-      volume: "1 L",
+      amount: "1",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.pet",
       useKey: "pack.use.retail",
-      height: 205,
+      height: 202,
       isCanister: false,
       imgs: {
         frying: "frying/frying%201l.png",
@@ -48,10 +58,11 @@
       },
     },
     {
-      volume: "4 L",
+      amount: "4",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.pet",
       useKey: "pack.use.foodservice",
-      height: 215,
+      height: 214,
       isCanister: false,
       imgs: {
         frying: "frying/frying%204l.png",
@@ -60,10 +71,11 @@
       },
     },
     {
-      volume: "5 L",
+      amount: "5",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.pet",
       useKey: "pack.use.foodservice",
-      height: 225,
+      height: 222,
       isCanister: false,
       imgs: {
         frying: "frying/frying%205l.png",
@@ -72,10 +84,11 @@
       },
     },
     {
-      volume: "10 L",
+      amount: "10",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.pet",
       useKey: "pack.use.kitchens",
-      height: 242,
+      height: 240,
       isCanister: false,
       imgs: {
         frying: "frying/frying%2010l.png",
@@ -84,10 +97,11 @@
       },
     },
     {
-      volume: "10 L",
+      amount: "10",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.canister",
       useKey: "pack.use.foodservice",
-      height: 190,
+      height: 155,
       isCanister: true,
       imgs: {
         frying: "frying/frying%2010l%20can%20.png",
@@ -96,10 +110,11 @@
       },
     },
     {
-      volume: "20 L",
+      amount: "20",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.canister",
       useKey: "pack.use.catering",
-      height: 215,
+      height: 185,
       isCanister: true,
       imgs: {
         frying: "frying/frying%2020l.png",
@@ -108,10 +123,11 @@
       },
     },
     {
-      volume: "20 L",
+      amount: "20",
+      unitKey: "pack.unit.l",
       typeKey: "pack.type.metal",
       useKey: "pack.use.industry",
-      height: 220,
+      height: 195,
       isCanister: true,
       imgs: {
         frying: "frying/frying%2020l%20metal.png",
@@ -121,8 +137,32 @@
     },
   ];
 
+  const ACTIVE_EU_COUNTRIES = {
+    de: [
+      "Deutschland",
+      "Frankreich",
+      "Belgien",
+      "Niederlande",
+      "Schweden",
+      "Finnland",
+    ],
+    en: ["Germany", "France", "Belgium", "Netherlands", "Sweden", "Finland"],
+    uk: [
+      "Німеччина",
+      "Франція",
+      "Бельгія",
+      "Нідерланди",
+      "Швеція",
+      "Фінляндія",
+    ],
+  };
+
   function t(key) {
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
+  }
+
+  function formatVolume(amount, unitKey) {
+    return amount + " " + t(unitKey);
   }
 
   function renderPackaging(variant) {
@@ -134,31 +174,45 @@
     packagingSection.dataset.variant = variant;
     packageGrid.innerHTML = packagingFormats
       .map((item, idx) => {
+        const volLabel = formatVolume(item.amount, item.unitKey);
         const typeLabel = t(item.typeKey);
         const useLabel = t(item.useKey);
         const imgClass = item.isCanister
           ? "package-card__img package-card__img--canister"
           : "package-card__img";
         const sizeStyle = item.isCanister
-          ? `height:${item.height}px`
-          : `max-height:${item.height}px`;
+          ? "height:" + item.height + "px"
+          : "max-height:" + item.height + "px";
 
-        return `
-          <article class="package-card">
-            <div class="package-card__visual">
-              <span class="package-card__index">${String(idx + 1).padStart(2, "0")}</span>
-              <img
-                class="${imgClass}"
-                style="${sizeStyle}"
-                src="${item.imgs[variant]}"
-                alt="${item.volume} ${typeLabel}"
-                loading="lazy"
-              />
-            </div>
-            <h4>${item.volume}</h4>
-            <p>${typeLabel}</p>
-            <small>${useLabel}</small>
-          </article>`;
+        return (
+          '<article class="package-card">' +
+          '<div class="package-card__visual">' +
+          '<span class="package-card__index">' +
+          String(idx + 1).padStart(2, "0") +
+          "</span>" +
+          '<img class="' +
+          imgClass +
+          '" style="' +
+          sizeStyle +
+          '" src="' +
+          item.imgs[variant] +
+          '" alt="' +
+          volLabel +
+          " " +
+          typeLabel +
+          '" loading="lazy" />' +
+          "</div>" +
+          "<h4>" +
+          volLabel +
+          "</h4>" +
+          "<p>" +
+          typeLabel +
+          "</p>" +
+          "<small>" +
+          useLabel +
+          "</small>" +
+          "</article>"
+        );
       })
       .join("");
 
@@ -176,8 +230,163 @@
     });
   }
 
+  function renderLogisticsTable() {
+    const tbody = document.getElementById("logisticsBody");
+    if (!tbody) return;
+
+    const req = t("log.onRequest");
+    const eur = t("log.eurPallet");
+
+    const unitText =
+      {
+        de: {
+          btl1: "675 Fl. / 675 L",
+          wt1: "ca. 650 kg · 163 cm",
+          c1: "45 (9 × 5 Lagen)",
+          btl10: "72 Fl. / 720 L",
+          wt10: "ca. 690 kg · 145 cm",
+          c10: "36 (12 × 3 Lagen)",
+        },
+        en: {
+          btl1: "675 btls / 675 L",
+          wt1: "approx. 650 kg · 163 cm",
+          c1: "45 (9 × 5 layers)",
+          btl10: "72 btls / 720 L",
+          wt10: "approx. 690 kg · 145 cm",
+          c10: "36 (12 × 3 layers)",
+        },
+        uk: {
+          btl1: "675 шт. / 675 л",
+          wt1: "бл. 650 кг · 163 см",
+          c1: "45 (9 × 5 шарів)",
+          btl10: "72 шт. / 720 л",
+          wt10: "бл. 690 кг · 145 см",
+          c10: "36 (12 × 3 шари)",
+        },
+      }[currentLang] || {};
+
+    const rows = [
+      {
+        vol: formatVolume("810", "pack.unit.ml"),
+        type: t("pack.type.pet"),
+        perCarton: "15",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+      {
+        vol: formatVolume("1", "pack.unit.l"),
+        type: t("pack.type.pet"),
+        perCarton: "15",
+        cartonsPallet: unitText.c1,
+        unitsLitres: unitText.btl1,
+        weightHeight: unitText.wt1,
+        pallet: eur,
+        featured: true,
+      },
+      {
+        vol: formatVolume("4", "pack.unit.l"),
+        type: t("pack.type.pet"),
+        perCarton: "3 / 4",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+      {
+        vol: formatVolume("5", "pack.unit.l"),
+        type: t("pack.type.pet"),
+        perCarton: "3",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+      {
+        vol: formatVolume("10", "pack.unit.l"),
+        type: t("pack.type.pet"),
+        perCarton: "2",
+        cartonsPallet: unitText.c10,
+        unitsLitres: unitText.btl10,
+        weightHeight: unitText.wt10,
+        pallet: eur,
+        featured: true,
+      },
+      {
+        vol: formatVolume("10", "pack.unit.l"),
+        type: t("pack.type.canister"),
+        perCarton: "1",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+      {
+        vol: formatVolume("20", "pack.unit.l"),
+        type: t("pack.type.canister"),
+        perCarton: "1",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+      {
+        vol: formatVolume("20", "pack.unit.l"),
+        type: t("pack.type.metal"),
+        perCarton: "1",
+        cartonsPallet: req,
+        unitsLitres: req,
+        weightHeight: req,
+        pallet: eur,
+      },
+    ];
+
+    tbody.innerHTML = rows
+      .map(
+        (r) =>
+          '<tr class="' +
+          (r.featured ? "is-featured" : "") +
+          '">' +
+          "<td><strong>" +
+          r.vol +
+          "</strong><span>" +
+          r.type +
+          "</span></td>" +
+          "<td>" +
+          r.perCarton +
+          "</td>" +
+          "<td>" +
+          r.cartonsPallet +
+          "</td>" +
+          "<td>" +
+          r.unitsLitres +
+          "</td>" +
+          "<td>" +
+          r.weightHeight +
+          "</td>" +
+          "<td>" +
+          r.pallet +
+          "</td>" +
+          "</tr>",
+      )
+      .join("");
+  }
+
+  function renderEuCountries() {
+    const euContainer = document.getElementById("euCountries");
+    if (!euContainer) return;
+    const list = ACTIVE_EU_COUNTRIES[currentLang] || ACTIVE_EU_COUNTRIES.de;
+    euContainer.innerHTML = list
+      .map(
+        (c, i) =>
+          "<span><i>" + String(i + 1).padStart(2, "0") + "</i>" + c + "</span>",
+      )
+      .join("");
+  }
+
   function populateModal(type) {
-    const langSpecs = MODAL_SPECS[currentLang] || MODAL_SPECS.en;
+    const langSpecs = MODAL_SPECS[currentLang] || MODAL_SPECS.de;
     const data = langSpecs && langSpecs[type];
     if (!data) return;
 
@@ -187,23 +396,38 @@
     document.getElementById("modalImg").src = data.img;
     document
       .getElementById("modalVisual")
-      .classList.toggle("is-sunflower", data.isSunflower);
+      .classList.toggle("is-sunflower", Boolean(data.isSunflower));
 
     const dict = TRANSLATIONS[currentLang] || {};
-    document.getElementById("modalPdfBtn").href = dict["pdf.url"]
-      ? encodeURI(dict["pdf.url"])
-      : "#";
+    const pdfBtn = document.getElementById("modalPdfBtn");
+    if (pdfBtn) {
+      if (dict["pdf.url"]) {
+        pdfBtn.href = encodeURI(dict["pdf.url"]);
+        pdfBtn.style.display = "inline-flex";
+      } else {
+        pdfBtn.style.display = "none";
+      }
+    }
+
     document.getElementById("modalSpecBody").innerHTML = data.rows
-      .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
+      .map((row) => "<tr><th>" + row[0] + "</th><td>" + row[1] + "</td></tr>")
       .join("");
   }
 
   function applyLanguage(lang) {
-    currentLang = TRANSLATIONS[lang] ? lang : "en";
+    currentLang = TRANSLATIONS[lang] ? lang : "de";
     safeSaveLang(currentLang);
     document.documentElement.lang = currentLang;
 
     const dict = TRANSLATIONS[currentLang] || {};
+
+    if (dict["meta.title"]) {
+      document.title = dict["meta.title"];
+    }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict["meta.desc"]) {
+      metaDesc.setAttribute("content", dict["meta.desc"]);
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -212,23 +436,17 @@
       }
     });
 
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (dict[key]) {
-        el.setAttribute("placeholder", dict[key]);
-      }
-    });
-
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      btn.classList.toggle(
+        "active",
+        btn.getAttribute("data-lang") === currentLang,
+      );
     });
-
-    const pdfBtn = document.getElementById("modalPdfBtn");
-    if (pdfBtn && dict["pdf.url"]) {
-      pdfBtn.href = encodeURI(dict["pdf.url"]);
-    }
 
     renderPackaging(currentPackVariant);
+    renderLogisticsTable();
+    renderEuCountries();
+
     if (currentModalType) {
       populateModal(currentModalType);
     }
@@ -236,7 +454,9 @@
 
   function init() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+      });
     });
 
     document.querySelectorAll("[data-pack-variant]").forEach((btn) => {
@@ -245,51 +465,31 @@
           .querySelectorAll("[data-pack-variant]")
           .forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        renderPackaging(btn.dataset.packVariant);
+        renderPackaging(btn.getAttribute("data-pack-variant"));
       });
     });
 
-    const euList = [
-      "Austria",
-      "Belgium",
-      "Bulgaria",
-      "Croatia",
-      "Cyprus",
-      "Czechia",
-      "Denmark",
-      "Estonia",
-      "Finland",
-      "France",
-      "Germany",
-      "Greece",
-      "Hungary",
-      "Ireland",
-      "Italy",
-      "Latvia",
-      "Lithuania",
-      "Luxembourg",
-      "Malta",
-      "Netherlands",
-      "Poland",
-      "Portugal",
-      "Romania",
-      "Slovakia",
-      "Slovenia",
-      "Spain",
-      "Sweden",
-    ];
-    const euContainer = document.getElementById("euCountries");
-    if (euContainer) {
-      euContainer.innerHTML = euList
-        .map(
-          (c, i) => `<span><i>${String(i + 1).padStart(2, "0")}</i>${c}</span>`,
-        )
-        .join("");
+    const plAfterImg = document.querySelector(".pl-mockup-wrap img");
+    if (plAfterImg) {
+      plAfterImg.addEventListener("load", () => {
+        if (!plAfterImg.dataset.usedFallback) {
+          const wrap = plAfterImg.closest(".pl-mockup-wrap");
+          if (wrap) wrap.classList.add("has-custom-img");
+        }
+      });
+      plAfterImg.addEventListener("error", () => {
+        if (plAfterImg.dataset.usedFallback) return;
+        plAfterImg.dataset.usedFallback = "1";
+        if (plAfterImg.dataset.fallback) {
+          plAfterImg.src = plAfterImg.dataset.fallback;
+        }
+      });
     }
 
     document.querySelectorAll(".accordion__trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const item = trigger.closest(".accordion__item");
+        if (!item) return;
         const isOpen = item.classList.contains("is-open");
         item.parentElement
           .querySelectorAll(".accordion__item")
@@ -326,17 +526,19 @@
     }
 
     document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn.dataset.openModal));
+      btn.addEventListener("click", () =>
+        openModal(btn.getAttribute("data-open-modal")),
+      );
     });
-    document
-      .getElementById("modalClose")
-      ?.addEventListener("click", closeModal);
-    document
-      .getElementById("modalQuoteBtn")
-      ?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
+    const modalClose = document.getElementById("modalClose");
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    const modalQuoteBtn = document.getElementById("modalQuoteBtn");
+    if (modalQuoteBtn) modalQuoteBtn.addEventListener("click", closeModal);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeModal();
     });
@@ -347,59 +549,24 @@
 
     window.addEventListener(
       "scroll",
-      () => header?.classList.toggle("scrolled", window.scrollY > 24),
+      () => {
+        if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+      },
       { passive: true },
     );
 
-    menuToggle?.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      menuToggle.classList.toggle("active", open);
-    });
-
-    nav?.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuToggle?.classList.remove("active");
-      });
-    });
-
-    const quoteForm = document.getElementById("quoteForm");
-    const formSuccess = document.getElementById("formSuccess");
-    if (quoteForm && formSuccess) {
-      const formFields = quoteForm.querySelectorAll(
-        ".field, .sample-check, .form-footer",
-      );
-
-      quoteForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        formFields.forEach((el) => (el.style.display = "none"));
-        formSuccess.classList.add("visible");
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuToggle.classList.toggle("active", open);
       });
 
-      document.getElementById("resetFormBtn")?.addEventListener("click", () => {
-        quoteForm.reset();
-        formSuccess.classList.remove("visible");
-        formFields.forEach((el) => (el.style.display = ""));
+      nav.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          nav.classList.remove("open");
+          menuToggle.classList.remove("active");
+        });
       });
-    }
-
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-    } else {
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => el.classList.add("in-view"));
     }
 
     applyLanguage(currentLang);
