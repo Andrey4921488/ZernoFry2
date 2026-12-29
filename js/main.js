@@ -23,13 +23,19 @@
     try {
       localStorage.setItem("zernofry-lang", lang);
     } catch (_) {}
+    try {
+      if (window.location.protocol.startsWith("http")) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch (_) {}
   }
 
   let currentLang = safeGetLang();
   let currentPackVariant = "frying";
   let currentModalType = null;
 
-  // 8 оригінальних форматів із вирівняними висотами для каністр
   const packagingFormats = [
     {
       amount: "810",
@@ -471,12 +477,19 @@
 
     const plAfterImg = document.querySelector(".pl-mockup-wrap img");
     if (plAfterImg) {
-      plAfterImg.addEventListener("load", () => {
+      const markCustomLoaded = () => {
         if (!plAfterImg.dataset.usedFallback) {
           const wrap = plAfterImg.closest(".pl-mockup-wrap");
           if (wrap) wrap.classList.add("has-custom-img");
         }
-      });
+      };
+
+      if (plAfterImg.complete && plAfterImg.naturalWidth > 0) {
+        markCustomLoaded();
+      } else {
+        plAfterImg.addEventListener("load", markCustomLoaded);
+      }
+
       plAfterImg.addEventListener("error", () => {
         if (plAfterImg.dataset.usedFallback) return;
         plAfterImg.dataset.usedFallback = "1";
@@ -539,13 +552,24 @@
         if (e.target === modal) closeModal();
       });
     }
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
 
     const header = document.getElementById("header");
     const nav = document.getElementById("nav");
     const menuToggle = document.getElementById("menuToggle");
+
+    function closeMenu() {
+      if (!nav || !menuToggle) return;
+      nav.classList.remove("open");
+      menuToggle.classList.remove("active");
+      document.body.classList.remove("menu-open");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeMenu();
+      }
+    });
 
     window.addEventListener(
       "scroll",
@@ -559,13 +583,11 @@
       menuToggle.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
         menuToggle.classList.toggle("active", open);
+        document.body.classList.toggle("menu-open", open);
       });
 
       nav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          nav.classList.remove("open");
-          menuToggle.classList.remove("active");
-        });
+        a.addEventListener("click", closeMenu);
       });
     }
 

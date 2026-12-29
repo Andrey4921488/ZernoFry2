@@ -304,7 +304,7 @@ window.ZERNOFRY_TRANSLATIONS = {
     "pl.before": "Before",
     "pl.after": "After",
     "pl.brand": "YOUR BRAND",
-    "pl.s1t": "Inquiry",
+    "pl.s1t": "Enquiry",
     "pl.s1p": "Tell us your target market, volume and preferred pack size.",
     "pl.s2t": "Design",
     "pl.s2p": "We align label artwork with EU labelling rules and your brand.",
@@ -367,7 +367,7 @@ window.ZERNOFRY_TRANSLATIONS = {
     "why.6p":
       "Own-brand production from 1 full truckload (FTL), 4–6 weeks from label approval.",
     "how.eyebrow": "How we work",
-    "how.title": "A clear route from inquiry to warehouse.",
+    "how.title": "A clear route from enquiry to warehouse.",
     "how.copy":
       "Export documentation, customs clearance and reliable EU delivery at every stage.",
     "how.terms": "Available delivery terms",
@@ -478,7 +478,7 @@ window.ZERNOFRY_TRANSLATIONS = {
     "footer.rights": "© 2026 ZernoFry. All rights reserved.",
     "modal.spec": "Technical specification",
     "modal.pdf": "Download Spec Sheet (PDF)",
-    "pdf.url": "",
+    "pdf.url": "docs/Product Specification EN.pdf",
   },
 
   uk: {
@@ -717,7 +717,7 @@ window.ZERNOFRY_TRANSLATIONS = {
     "footer.rights": "© 2026 ZernoFry. Усі права захищено.",
     "modal.spec": "Технічна специфікація",
     "modal.pdf": "Завантажити специфікацію (PDF)",
-    "pdf.url": "",
+    "pdf.url": "docs/Специфікація продукту UA.pdf",
   },
 };
 
