@@ -75,7 +75,6 @@ button {
   padding-inline: clamp(20px, 4vw, 40px);
 }
 
-/* ---------- Typography & UI ---------- */
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -186,7 +185,6 @@ button {
   gap: 18px;
 }
 
-/* ---------- Header ---------- */
 .header {
   height: 82px;
   position: fixed;
@@ -313,7 +311,6 @@ button {
   transform: translateY(-3.75px) rotate(-45deg);
 }
 
-/* ---------- Hero ---------- */
 .hero {
   min-height: min(880px, 100vh);
   padding-top: 82px;
@@ -337,7 +334,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: center 40%;
   filter: saturate(0.95) brightness(1.03);
 }
 
@@ -434,7 +431,6 @@ button {
   border-left: 1px solid rgba(24, 32, 24, 0.35);
 }
 
-/* ---------- Key Facts ---------- */
 .key-facts {
   border-bottom: 1px solid var(--line);
   background: var(--paper);
@@ -473,7 +469,6 @@ button {
   line-height: 1.4;
 }
 
-/* ---------- Products ---------- */
 .products {
   padding-block: clamp(80px, 9vw, 130px);
 }
@@ -603,7 +598,6 @@ button {
   transform: scale(1.04) translateY(-6px);
 }
 
-/* ---------- Packaging ---------- */
 .packaging {
   padding-block: clamp(80px, 9vw, 125px);
   background: var(--cream);
@@ -712,7 +706,6 @@ button {
   transition: transform 0.35s var(--ease);
 }
 
-/* Каністри мають широкі прозорі поля — не стискаємо їх по ширині картки */
 .package-card__img--canister {
   width: auto;
   max-width: none;
@@ -776,7 +769,6 @@ button {
   flex-wrap: wrap;
 }
 
-/* ---------- Private Label ---------- */
 .private {
   background: var(--green);
   color: #fff;
@@ -793,7 +785,7 @@ button {
 .private h2 {
   font-family: var(--font-serif);
   font-size: clamp(46px, 5.8vw, 86px);
-  line-height: 1.06;
+  line-height: 1.12;
   font-weight: 400;
   margin: 22px 0 30px;
 }
@@ -1001,7 +993,6 @@ button {
   line-height: 1.1;
 }
 
-/* ---------- Accordion ---------- */
 .accordion {
   border-top: 1px solid var(--line);
 }
@@ -1062,7 +1053,6 @@ button {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* ---------- Quality ---------- */
 .quality {
   padding-block: clamp(80px, 9vw, 130px);
 }
@@ -1152,7 +1142,6 @@ button {
   margin-right: 12px;
 }
 
-/* ---------- Why ---------- */
 .why {
   padding-block: clamp(70px, 8vw, 115px);
   border-top: 1px solid var(--line);
@@ -1204,7 +1193,6 @@ button {
   line-height: 1.6;
 }
 
-/* ---------- How We Work ---------- */
 .how {
   padding-block: clamp(70px, 8vw, 115px);
 }
@@ -1330,7 +1318,6 @@ button {
   color: #848b83;
 }
 
-/* ---------- Logistics ---------- */
 .logistics {
   padding-block: clamp(70px, 8vw, 115px);
 }
@@ -1424,7 +1411,6 @@ button {
   color: var(--muted);
 }
 
-/* ---------- Audiences & Markets ---------- */
 .audiences {
   padding-block: clamp(60px, 8vw, 100px);
 }
@@ -1432,43 +1418,63 @@ button {
 .audiences__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   margin-top: 46px;
-  min-height: 460px;
 }
 
 .aud-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+  border-radius: 4px;
   background-size: cover;
   background-position: center;
-  padding: 32px 28px;
+  background-repeat: no-repeat;
+  padding: 28px 26px;
   color: #fff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  border: 0;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
 .aud-card--wholesale {
-  background-image:
-    linear-gradient(180deg, transparent 25%, rgba(17, 24, 16, 0.88)),
-    url("https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80");
+  background-image: url("../images/imagesaud-wholesale.jpg");
 }
 
 .aud-card--foodservice {
-  background-image:
-    linear-gradient(180deg, transparent 25%, rgba(17, 24, 16, 0.88)),
-    url("https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?auto=format&fit=crop&w=900&q=80");
+  background-image: url("../images/imagesaud-foodservice.jpg");
 }
 
 .aud-card--industry {
-  background-image:
-    linear-gradient(180deg, transparent 25%, rgba(17, 24, 16, 0.88)),
-    url("https://images.unsplash.com/photo-1503453776591-b4548af666a2?auto=format&fit=crop&w=900&q=80");
+  background-image: url("../images/imagesaud-industry.jpg");
 }
 
 .aud-card--retail {
-  background-image:
-    linear-gradient(180deg, transparent 25%, rgba(17, 24, 16, 0.88)),
-    url("https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=900&q=80");
+  background-image: url("../images/imagesaud-retail.jpg");
+  background-position: center 35%;
+}
+
+.aud-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 24, 16, 0.08) 0%,
+    rgba(17, 24, 16, 0.12) 48%,
+    rgba(17, 24, 16, 0.88) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aud-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .aud-card > span {
@@ -1476,18 +1482,30 @@ button {
   opacity: 0.85;
 }
 
+.aud-card > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 112px;
+}
+
 .aud-card h3 {
   font-family: var(--font-serif);
   font-size: 32px;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .aud-card p {
   font-size: 13px;
-  opacity: 0.85;
+  opacity: 0.88;
   margin-top: 8px;
-  line-height: 1.5;
+  line-height: 1.45;
+}
+
+.aud-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(24, 32, 24, 0.14);
 }
 
 .markets {
@@ -1579,7 +1597,6 @@ button {
   color: var(--ink);
 }
 
-/* ---------- Main FAQ ---------- */
 .main-faq {
   background: var(--cream);
   padding-block: clamp(70px, 8vw, 110px);
@@ -1599,7 +1616,6 @@ button {
   line-height: 1.08;
 }
 
-/* ---------- Contact (Direct B2B without form) ---------- */
 .contact-wrap {
   background: #6f0c20;
   color: #fff;
@@ -1706,7 +1722,6 @@ button {
   gap: 12px;
 }
 
-/* ---------- Footer ---------- */
 .footer {
   padding: 68px 0 28px;
   background: #efeade;
@@ -1779,7 +1794,6 @@ button {
   color: var(--muted);
 }
 
-/* ---------- Product Modal ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -1895,7 +1909,6 @@ button {
   font-weight: 500;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .hero__overlay {
     background: rgba(255, 253, 248, 0.84);
@@ -1919,6 +1932,18 @@ button {
   .why__grid,
   .audiences__grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .key-facts__item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .key-facts__item:nth-child(even) {
+    border-right: 0;
+  }
+
+  .key-facts__item:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 
   .how__steps {
@@ -1983,6 +2008,54 @@ button {
   .quality__gallery,
   .footer__top {
     grid-template-columns: 1fr;
+  }
+  .badges {
+    grid-template-columns: 1fr;
+  }
+
+  .badges div {
+    padding: 16px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .badges div + div {
+    padding-left: 0;
+  }
+
+  .badges div:last-child {
+    border-bottom: 0;
+  }
+
+  .quality__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .image-frame img,
+  .image-frame--lower img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-width: 100%;
+  }
+
+  .brand {
+    width: 120px;
+  }
+
+  .header__right {
+    gap: 10px;
+  }
+  .key-facts__item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .key-facts__item:last-child {
+    border-bottom: 0;
+  }
+
+  .aud-card {
+    min-height: 360px;
   }
 
   .markets__countries {
