@@ -1,30 +1,36 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="ZernoFry (Zernolux Import & Export GmbH) — Raffiniertes Sonnenblumenöl und Frittieröl aus der Ukraine. Lagerware ab 1 Palette ab Dietzenbach."
+      content="Sonnenblumenöl und Frittieröl für Großhandel und Gastronomie. Lagerware ab einer Palette in Dietzenbach. Individuelles Angebot anfordern."
     />
     <meta name="theme-color" content="#fffdf8" />
-    <title>ZernoFry — Sonnenblumenöl &amp; Frittieröl für Profis (B2B)</title>
+    <title>ZernoFry - Sonnenblumenöl &amp; Frittieröl im Großhandel</title>
 
     <link
       rel="icon"
-      type="image/png"
-      href="images/logo-green-transparent.png"
+      type="image/webp"
+      href="images/logo-green-transparent.webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/imageshero-sunflower.webp"
+      fetchpriority="high"
     />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="ZernoFry — Sonnenblumenöl &amp; Frittieröl für Profis"
+      content="ZernoFry - Sonnenblumenöl &amp; Frittieröl im Großhandel"
     />
     <meta
       property="og:description"
-      content="Raffiniertes Öl aus der Ukraine, Lagerware ab einer Palette ab Dietzenbach. Vertragspartner: Zernolux Import & Export GmbH."
+      content="Sonnenblumenöl und Frittieröl für Großhandel und Gastronomie. Lagerware ab einer Palette in Dietzenbach. Individuelles Angebot anfordern."
     />
-    <meta property="og:image" content="sunflower/sunflower%205l.png" />
+    <meta property="og:image" content="sunflower/sunflower%205l.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="de" href="?lang=de" />
     <link rel="alternate" hreflang="en" href="?lang=en" />
@@ -36,7 +42,7 @@
     <header class="header" id="header">
       <a href="#top" class="brand" aria-label="ZernoFry Startseite">
         <img
-          src="images/logo-green-transparent.png"
+          src="images/logo-green-transparent.webp"
           alt="ZernoFry Sonnenblumenöl"
         />
       </a>
@@ -58,8 +64,8 @@
           <button type="button" class="lang-btn" data-lang="uk">UA</button>
         </div>
 
-        <a href="#contact" class="btn btn--dark btn--small header__quote">
-          <span data-i18n="cta.quote">Angebot anfordern</span>
+        <a href="#contact" class="btn btn--gold btn--small header__quote">
+          <span data-i18n="cta.quote">Jetzt Angebot anfordern</span>
           <span>→</span>
         </a>
 
@@ -68,6 +74,7 @@
           class="menu-toggle"
           id="menuToggle"
           aria-label="Toggle menu"
+          aria-expanded="false"
         >
           <span></span>
           <span></span>
@@ -78,8 +85,9 @@
     <section class="hero" id="top">
       <img
         class="hero__bg"
-        src="images/imageshero-sunflower.jpg"
+        src="images/imageshero-sunflower.webp"
         alt="Sonnenblumenfeld im warmen Tageslicht"
+        fetchpriority="high"
       />
       <div class="hero__overlay"></div>
 
@@ -94,13 +102,17 @@
             <em data-i18n="hero.h1b">Für Profis gemacht.</em>
           </h1>
           <p class="hero__lead" data-i18n="hero.lead">
-            Raffiniertes Öl aus der Ukraine, Lagerware ab einer Palette ab
-            Dietzenbach. Ihr Vertragspartner ist eine deutsche GmbH.
+            Aus der Produktion in der Ukraine - für Großhandel, Gastronomie und
+            gewerbliche Abnehmer. Deutsche Vertragsabwicklung und Lagerware ab
+            einer Palette in Dietzenbach.
           </p>
           <div class="hero__actions">
             <a href="#contact" class="btn btn--gold">
-              <span data-i18n="cta.quote">Angebot anfordern</span>
+              <span data-i18n="cta.quote">Jetzt Angebot anfordern</span>
               <span>→</span>
+            </a>
+            <a href="#products" class="btn btn--outline">
+              <span data-i18n="cta.assortment">Sortiment entdecken</span>
             </a>
           </div>
         </div>
@@ -113,10 +125,9 @@
             <i></i>
           </div>
           <div class="hero__meta">
-            <span>ISO 22000</span>
-            <span>ISO 9001</span>
-            <span data-i18n="hero.stock">Lagerware ab Dietzenbach</span>
-            <span data-i18n="hero.origin">Hergestellt in der Ukraine</span>
+            <span data-i18n="hero.origin">Herstellung in der Ukraine</span>
+            <span data-i18n="hero.stock">Lager in Dietzenbach</span>
+            <span data-i18n="hero.pallet">Ab einer Palette bei Lagerware</span>
           </div>
         </div>
       </div>
@@ -126,22 +137,16 @@
       <div class="container">
         <div class="key-facts__grid">
           <div class="key-facts__item">
+            <strong>UA</strong>
+            <span data-i18n="facts.1">Herstellung in der Ukraine</span>
+          </div>
+          <div class="key-facts__item">
+            <strong>DE</strong>
+            <span data-i18n="facts.2">Lager in Dietzenbach</span>
+          </div>
+          <div class="key-facts__item">
             <strong>1+</strong>
-            <span data-i18n="facts.1">Palette – Lagerware ab Dietzenbach</span>
-          </div>
-          <div class="key-facts__item">
-            <strong>8</strong>
-            <span data-i18n="facts.2">Handels- &amp; Großgebindeformate</span>
-          </div>
-          <div class="key-facts__item">
-            <strong>ISO</strong>
-            <span data-i18n="facts.3"
-              >Werk nach ISO 22000 &amp; ISO 9001 zertifiziert</span
-            >
-          </div>
-          <div class="key-facts__item">
-            <strong>2017</strong>
-            <span data-i18n="facts.4">Produktion · 900.000 L / Monat</span>
+            <span data-i18n="facts.3">Ab einer Palette bei Lagerware</span>
           </div>
         </div>
       </div>
@@ -168,18 +173,20 @@
                 <span class="product-card__number">01</span>
                 <div class="product-card__logo">
                   <img
-                    src="images/logo-bordeaux-transparent.png"
-                    alt="ZernoFry Professionelles Frittieröl"
+                    src="images/logo-bordeaux-transparent.webp"
+                    alt="ZernoFry Professionelles Sonnenblumen-Frittieröl"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
-                <h3 data-i18n="p1.title">Professionelles Frittieröl</h3>
-                <ul>
-                  <li data-i18n="p1.b1">Mit Schaumverhüter E 900</li>
-                  <li data-i18n="p1.b2">
-                    Hitzestabil für den Dauereinsatz in der Fritteuse
-                  </li>
-                  <li data-i18n="p1.b3">Geschmacksneutral</li>
-                </ul>
+                <h3 data-i18n="p1.title">
+                  Professionelles Sonnenblumen-Frittieröl
+                </h3>
+                <p class="product-card__desc" data-i18n="p1.desc">
+                  Raffiniertes Sonnenblumenöl mit Schaumverhüter (E 900), ohne
+                  Beimischung anderer Pflanzenöle. Für den professionellen
+                  Einsatz in gewerblichen Fritteusen und Großküchen.
+                </p>
                 <div class="product-card__actions">
                   <button
                     type="button"
@@ -193,9 +200,10 @@
               </div>
               <div class="product-card__visual">
                 <img
-                  src="frying/frying%205l.png"
+                  src="frying/frying%205l.webp"
                   alt="ZernoFry 5 L Frittieröl"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </article>
@@ -205,22 +213,17 @@
                 <span class="product-card__number">02</span>
                 <div class="product-card__logo">
                   <img
-                    src="images/logo-green-transparent.png"
-                    alt="ZernoFry Reines Sonnenblumenöl"
+                    src="images/logo-green-transparent.webp"
+                    alt="ZernoFry Raffiniertes Sonnenblumenöl"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
-                <h3 data-i18n="p2.title">Reines Sonnenblumenöl</h3>
-                <ul>
-                  <li data-i18n="p2.b1">
-                    Neutraler Geschmack, klar und goldgelb
-                  </li>
-                  <li data-i18n="p2.b2">
-                    Sonnenblumenöl, raffiniert, desodoriert, winterisiert
-                  </li>
-                  <li data-i18n="p2.b3">
-                    Vielseitig für Handel &amp; Industrie
-                  </li>
-                </ul>
+                <h3 data-i18n="p2.title">Raffiniertes Sonnenblumenöl</h3>
+                <p class="product-card__desc" data-i18n="p2.desc">
+                  100% Sonnenblumenöl, raffiniert, desodoriert und winterisiert.
+                  Neutral im Geschmack und vielseitig einsetzbar.
+                </p>
                 <div class="product-card__actions">
                   <button
                     type="button"
@@ -234,9 +237,10 @@
               </div>
               <div class="product-card__visual">
                 <img
-                  src="sunflower/sunflower%205l.png"
-                  alt="ZernoFry 5 L Reines Sonnenblumenöl"
+                  src="sunflower/sunflower%205l.webp"
+                  alt="ZernoFry 5 L Raffiniertes Sonnenblumenöl"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </article>
@@ -252,23 +256,40 @@
               Das richtige Format für jeden Betrieb.
             </h2>
             <p class="section-copy" data-i18n="pack.copy">
-              Lagerware ab 1 Palette ab Dietzenbach. Alle 8 Formate auf
-              Bestellung. Private Label ab 1 LKW-Ladung (FTL).
+              Unser Lagersortiment in Dietzenbach: Frittieröl in
+              10-l-PET-Flaschen sowie raffiniertes Sonnenblumenöl in 1-l- und
+              10-l-PET-Flaschen. Weitere Gebinde auf Anfrage.
             </p>
           </div>
 
           <div class="toggle" role="tablist" aria-label="Select oil line">
-            <button type="button" class="active" data-pack-variant="frying">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="active"
+              data-pack-variant="frying"
+            >
               <span></span
               ><em class="plain-em" data-i18n="tab.frying">Frittieröl</em>
             </button>
-            <button type="button" data-pack-variant="sunflower">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pack-variant="sunflower"
+            >
               <span></span
               ><em class="plain-em" data-i18n="tab.sunflower"
                 >Sonnenblumenöl</em
               >
             </button>
-            <button type="button" data-pack-variant="private">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pack-variant="private"
+            >
               <span></span
               ><em class="plain-em" data-i18n="tab.private">Private Label</em>
             </button>
@@ -281,7 +302,7 @@
           <div class="order-bar">
             <div>
               <strong data-i18n="pack.barTitle"
-                >Lagerware ab einer Palette ab Dietzenbach</strong
+                >Lagerware ab einer Palette in Dietzenbach</strong
               >
               <span data-i18n="pack.barSub"
                 >Staffelpreise individuell nach Menge und Spezifikation.</span
@@ -289,10 +310,76 @@
             </div>
             <div class="order-bar__actions">
               <a href="#contact" class="btn btn--light">
-                <span data-i18n="cta.quote">Angebot anfordern</span>
+                <span data-i18n="cta.quote">Jetzt Angebot anfordern</span>
                 <span>→</span>
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-gallery" id="real-photos">
+        <div class="container">
+          <div class="editorial-gallery__head">
+            <div class="section-title">
+              <p class="eyebrow" data-i18n="real.eyebrow">Originalaufnahmen</p>
+              <h2 data-i18n="real.title">Echte Gebinde im Überblick.</h2>
+            </div>
+            <p class="editorial-gallery__lead" data-i18n="real.copy">
+              Unsere Produktlinien in realer Ausführung — vom Handelsformat bis
+              zum 20-Liter-Großgebinde.
+            </p>
+          </div>
+
+          <div class="editorial-gallery__grid">
+            <figure class="editorial-shot">
+              <div class="editorial-shot__frame">
+                <img
+                  src="images/WhatsApp%20Image%202026-12-30%20at%2017.34.42.webp"
+                  alt="ZernoFry Sonnenblumenöl Gesamtsortiment"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="editorial-shot__caption">
+                <span class="editorial-shot__num editorial-shot__num--green"
+                  >01</span
+                >
+                <div>
+                  <strong data-i18n="real.c1t"
+                    >Raffiniertes Sonnenblumenöl</strong
+                  >
+                  <span data-i18n="real.c1p"
+                    >Gesamtsortiment von PET-Flaschen bis 20-L-Kanister</span
+                  >
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-shot">
+              <div class="editorial-shot__frame">
+                <img
+                  src="images/WhatsApp%20Image%202026-12-30%20at%2017.34.54.webp"
+                  alt="ZernoFry Frittieröl Großgebinde"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="editorial-shot__caption">
+                <span class="editorial-shot__num editorial-shot__num--wine"
+                  >02</span
+                >
+                <div>
+                  <strong data-i18n="real.c2t"
+                    >Professionelles Frittieröl</strong
+                  >
+                  <span data-i18n="real.c2p"
+                    >Großgebinde in PET und Kanistern für Gastronomie &amp;
+                    Großküchen</span
+                  >
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -305,13 +392,13 @@
                 Private-Label-Partnerschaft
               </p>
               <h2>
-                <span data-i18n="pl.h2a">Ihre Marke,</span><br />
-                <em data-i18n="pl.h2b">unser Öl.</em>
+                <span data-i18n="pl.h2a">Ihre Handelsmarke.</span><br />
+                <em data-i18n="pl.h2b">Unser Öl.</em>
               </h2>
               <p class="private__desc" data-i18n="pl.desc">
-                Starten oder erweitern Sie Ihre Eigenmarke mit einem erfahrenen
-                Produktionspartner — Etikettengestaltung unter Berücksichtigung
-                der LMIV (EU) Nr. 1169/2011 bis zur fertigen LKW-Ladung.
+                Sonnenblumenöl und Frittieröl unter Ihrer eigenen Handelsmarke.
+                Wir stimmen Produkt, Gebinde und technische Druckumsetzung
+                individuell mit Ihnen ab.
               </p>
               <a href="#contact" class="btn btn--gold">
                 <span data-i18n="pl.cta">Projekt starten</span>
@@ -323,9 +410,10 @@
               <div class="transformation">
                 <div class="transformation__item">
                   <img
-                    src="private%20label/privale%2010%20l%20.png"
+                    src="private%20label/privale%2010%20l%20.webp"
                     alt="Neutrale Private-Label-Flasche"
                     loading="lazy"
+                    decoding="async"
                   />
                   <span data-i18n="pl.before">Vorher</span>
                 </div>
@@ -336,10 +424,11 @@
                 <div class="transformation__item transformation__item--after">
                   <div class="pl-mockup-wrap">
                     <img
-                      src="private%20label/private%20after.png"
-                      data-fallback="private%20label/privale%2010%20l%20.png"
+                      src="private%20label/private%20after.webp"
+                      data-fallback="private%20label/privale%2010%20l%20.webp"
                       alt="Beispiel-Kundenmarke"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div class="pl-mockup-badge">
                       <strong>SOLARA</strong>
@@ -362,23 +451,25 @@
             </article>
             <article>
               <span>02</span>
-              <h3 data-i18n="pl.s2t">Design</h3>
+              <h3 data-i18n="pl.s2t">Druckdaten</h3>
               <p data-i18n="pl.s2p">
-                Wir stimmen Etiketten und LMIV-Vorgaben auf Ihre Marke ab.
+                Sie stellen uns Ihre finalen, druckfertigen Etikettendaten zur
+                Verfügung. Wir stimmen die technische Druckumsetzung ab.
               </p>
             </article>
             <article>
               <span>03</span>
               <h3 data-i18n="pl.s3t">Produktion</h3>
               <p data-i18n="pl.s3p">
-                Zertifizierte Raffination, Abfüllung und Laborprüfung.
+                Raffination, Abfüllung und Qualitätskontrolle im
+                Produktionsbetrieb.
               </p>
             </article>
             <article>
               <span>04</span>
               <h3 data-i18n="pl.s4t">Lieferung</h3>
               <p data-i18n="pl.s4p">
-                Lieferung ab Werk (EXW Westukraine) oder DAP in der EU.
+                Lieferung nach EXW, FCA, DAP oder DDP innerhalb der gesamten EU.
               </p>
             </article>
           </div>
@@ -395,12 +486,12 @@
               >
             </div>
             <div>
-              <span data-i18n="pl.d3k">Design-Support</span>
-              <strong data-i18n="pl.d3v">LMIV (EU) Nr. 1169/2011</strong>
+              <span data-i18n="pl.d3k">Etikettendaten</span>
+              <strong data-i18n="pl.d3v">Druckfertige Daten vom Kunden</strong>
             </div>
             <div>
               <span data-i18n="pl.d4k">Formate</span>
-              <strong data-i18n="pl.d4v">8 Formate (810 ml – 20 L)</strong>
+              <strong data-i18n="pl.d4v">PET, Kanister &amp; Metall</strong>
             </div>
           </div>
 
@@ -413,7 +504,11 @@
             </div>
             <div class="accordion accordion--light">
               <article class="accordion__item is-open">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="true"
+                >
                   <span data-i18n="pl.q1"
                     >Wie hoch ist die Mindestbestellmenge?</span
                   >
@@ -421,29 +516,18 @@
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="pl.a1">
-                    ZernoFry-Lagerware liefern wir ab 1 Palette. Private Label
-                    produzieren wir ab einer kompletten LKW-Ladung.
+                    ZernoFry-Lagerware liefern wir ab 1 Palette ab Dietzenbach.
+                    Private Label produzieren wir ab einer kompletten LKW-Ladung
+                    (FTL).
                   </p>
                 </div>
               </article>
               <article class="accordion__item">
-                <button type="button" class="accordion__trigger">
-                  <span data-i18n="pl.q2"
-                    >Wie werden die EU-Kennzeichnungsvorgaben
-                    berücksichtigt?</span
-                  >
-                  <span class="accordion__icon">+</span>
-                </button>
-                <div class="accordion__panel">
-                  <p data-i18n="pl.a2">
-                    Wir unterstützen die Etikettengestaltung unter
-                    Berücksichtigung der LMIV (EU) Nr. 1169/2011 bei
-                    Nährwerttabellen, Zutaten und Pflichtangaben.
-                  </p>
-                </div>
-              </article>
-              <article class="accordion__item">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="false"
+                >
                   <span data-i18n="pl.q3"
                     >Wer liefert die Druckdaten für die Etiketten?</span
                   >
@@ -451,9 +535,9 @@
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="pl.a3">
-                    Sie können druckfertige Dateien liefern oder unser
-                    Designteam erstellt Etikettenlayouts für Ihre Marke. Die
-                    Lieferzeit beträgt 4–6 Wochen ab Etikettenfreigabe.
+                    Sie stellen uns Ihre finalen, druckfertigen Etikettendaten
+                    zur Verfügung. Wir stimmen die technische Druckumsetzung ab.
+                    Die Lieferzeit beträgt 4–6 Wochen ab Etikettenfreigabe.
                   </p>
                 </div>
               </article>
@@ -468,24 +552,23 @@
             <div>
               <div class="section-title">
                 <p class="eyebrow" data-i18n="qual.eyebrow">
-                  Qualität ohne Kompromisse
+                  Qualität &amp; Herstellung
                 </p>
                 <h2 data-i18n="qual.title">
-                  Geprüfte Qualität vom Werk bis zur Palette.
+                  Qualität beginnt bei der Herstellung.
                 </h2>
                 <p class="section-copy" data-i18n="qual.copy">
-                  Unser Öl wird in einem ISO-zertifizierten Werk in der Ukraine
-                  hergestellt. Jede Charge wird im Labor geprüft und mit
-                  Analysezertifikat (COA) sowie Ursprungsnachweis geliefert.
+                  Unser Sonnenblumenöl wird in der Ukraine hergestellt.
+                  Verfügbare Qualitätsnachweise stellen wir Ihnen auf Anfrage
+                  zur Verfügung.
                 </p>
                 <p
                   class="section-copy section-copy--company"
                   data-i18n="qual.company"
                 >
-                  ZernoFry ist eine Marke der Zernolux Import &amp; Export GmbH
-                  aus Bad Homburg. Unser Öl wird seit 2017 in der Ukraine
-                  produziert, mit einer Kapazität von 900.000 Litern pro Monat.
-                  Lagerware liefern wir ab Dietzenbach.
+                  ZernoFry verbindet die Herstellung in unserem verbundenen
+                  ukrainischen Produktionsbetrieb mit professionellem Vertrieb
+                  in Deutschland.
                 </p>
               </div>
 
@@ -505,21 +588,22 @@
                 <div>
                   <span data-i18n="qual.haccpTop">Konzept</span>
                   <strong>HACCP</strong>
-                  <small data-i18n="qual.b3">Analysezertifikat je Charge</small>
+                  <small data-i18n="qual.b3">Nachweise auf Anfrage</small>
                 </div>
               </div>
 
               <a href="#contact" class="text-link" data-i18n="qual.cta"
-                >Zertifikate anfordern →</a
+                >Qualitätsnachweise anfordern →</a
               >
             </div>
 
             <div class="quality__gallery">
               <figure class="image-frame">
                 <img
-                  src="images/zernolux-bottling-line-optimized.png"
+                  src="images/zernolux-bottling-line-optimized.webp"
                   alt="Automatisierte Abfülllinie"
                   loading="lazy"
+                  decoding="async"
                 />
                 <figcaption>
                   <span>01</span>
@@ -530,9 +614,10 @@
               </figure>
               <figure class="image-frame image-frame--lower">
                 <img
-                  src="images/zernolux-oil-line.png"
+                  src="images/zernolux-oil-line.webp"
                   alt="Sonnenblumenöl-Flaschen auf dem Förderband"
                   loading="lazy"
+                  decoding="async"
                 />
                 <figcaption>
                   <span>02</span>
@@ -572,9 +657,8 @@
               </svg>
               <h3 data-i18n="why.1t">Geprüfte Qualität</h3>
               <p data-i18n="why.1p">
-                Unser Produktionsbetrieb in der Ukraine ist nach ISO 22000:2018
-                und ISO 9001:2015 zertifiziert und arbeitet nach dem
-                HACCP-Konzept.
+                Unser Sonnenblumenöl wird in der Ukraine hergestellt. Verfügbare
+                Qualitätsnachweise stellen wir auf Anfrage bereit.
               </p>
             </article>
             <article>
@@ -591,7 +675,8 @@
               </svg>
               <h3 data-i18n="why.2t">Flexible Formate</h3>
               <p data-i18n="why.2p">
-                Acht Handels- und Großgebinde von 810 ml bis 20-L-Metallgebinde.
+                PET-Flaschen, Kanister und Metallgebinde für Handel, Gastronomie
+                und Industrie.
               </p>
             </article>
             <article>
@@ -608,8 +693,8 @@
               </svg>
               <h3 data-i18n="why.3t">Stabile Lieferkette</h3>
               <p data-i18n="why.3p">
-                Produktion in der Ukraine seit 2017 und Lagerware ab 1 Palette
-                ab Dietzenbach.
+                Herstellung in der Ukraine und Lagerware ab 1 Palette in 63128
+                Dietzenbach.
               </p>
             </article>
             <article>
@@ -662,8 +747,8 @@
               </svg>
               <h3 data-i18n="why.6t">Private Label</h3>
               <p data-i18n="why.6p">
-                Eigenmarke ab 1 LKW-Ladung (FTL) mit 4–6 Wochen Lieferzeit ab
-                Etikettenfreigabe.
+                Eigenmarke ab 1 LKW-Ladung (FTL) mit individueller Abstimmung
+                von Produkt, Gebinde und Druckumsetzung.
               </p>
             </article>
           </div>
@@ -679,20 +764,23 @@
                 Ein klarer Weg von der Anfrage bis ins Lager.
               </h2>
               <p class="section-copy" data-i18n="how.copy">
-                Exportdokumente, Zollabwicklung und verlässliche Lieferung in
-                der EU in jeder Phase.
+                Exportdokumente, Zollabwicklung und verlässliche Lieferung
+                innerhalb der gesamten EU in jeder Phase.
               </p>
             </div>
             <div class="how__terms">
-              <span data-i18n="how.terms">Verfügbare Lieferbedingungen</span>
+              <span data-i18n="how.terms"
+                >Incoterms® 2020 nach Vereinbarung</span
+              >
               <div>
-                <strong>DAP</strong>
-                <strong>FCA</strong>
                 <strong>EXW</strong>
+                <strong>FCA</strong>
+                <strong>DAP</strong>
+                <strong>DDP</strong>
               </div>
               <p data-i18n="how.termsNote">
-                EXW Westukraine · Lagerware ab Dietzenbach · Zahlungsbedingungen
-                individuell.
+                Lagerware ab 1 Palette in 63128 Dietzenbach · Lieferung
+                innerhalb der gesamten EU.
               </p>
             </div>
           </div>
@@ -719,7 +807,7 @@
               <div class="how__icon">→</div>
               <h3 data-i18n="how.s3t">Produktion</h3>
               <p data-i18n="how.s3p">
-                Abfüllung, Analysezertifikat (COA) und Ursprungsnachweis.
+                Abfüllung und Bereitstellung der verfügbaren Qualitätsnachweise.
               </p>
             </article>
             <article>
@@ -736,8 +824,8 @@
               <div class="how__icon">✓</div>
               <h3 data-i18n="how.s5t">Lieferung</h3>
               <p data-i18n="how.s5p">
-                Palettierte Anlieferung direkt an Ihrem Lager oder Abholung ab
-                Dietzenbach.
+                Selbstabholung ab 63128 Dietzenbach oder Lieferung innerhalb der
+                gesamten EU.
               </p>
             </article>
           </div>
@@ -783,22 +871,26 @@
               <p class="eyebrow" data-i18n="log.eyebrow">
                 Logistik &amp; Lieferung
               </p>
-              <h2 data-i18n="log.title">Planungsdaten für Ihren Einkauf.</h2>
+              <h2 data-i18n="log.title">Flexible Logistik für Ihren Bedarf</h2>
               <p class="section-copy" data-i18n="log.copy">
-                Palettierungsdaten für unsere Kernformate (1 L und 10 L). Daten
-                für weitere Formate bestätigen wir mit Ihrem individuellen
-                Angebot.
+                Lagerware ab einer Palette in 63128 Dietzenbach. Selbstabholung
+                oder Lieferung nach Vereinbarung. Wir liefern innerhalb der
+                gesamten EU. Weitere Lieferziele auf Anfrage.
               </p>
             </div>
             <div class="logistics__terms">
-              <span data-i18n="log.terms">Lieferbedingungen</span>
+              <span data-i18n="log.terms"
+                >Lieferbedingungen (Incoterms® 2020)</span
+              >
               <div>
-                <strong>DAP</strong>
-                <strong>FCA</strong>
                 <strong>EXW</strong>
+                <strong>FCA</strong>
+                <strong>DAP</strong>
+                <strong>DDP</strong>
               </div>
               <p data-i18n="log.min">
-                Lagerware ab 1 Palette (Dietzenbach) · EXW Westukraine
+                Lieferbedingungen: EXW, FCA, DAP und DDP gemäß Incoterms® 2020
+                nach Vereinbarung.
               </p>
             </div>
           </div>
@@ -807,20 +899,17 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th data-i18n="log.th1">Gebindegröße</th>
-                  <th data-i18n="log.th2">Einheiten / Karton</th>
+                  <th data-i18n="log.th1">PET</th>
+                  <th data-i18n="log.th2">Flaschen / Karton</th>
                   <th data-i18n="log.th3">Kartons / Palette</th>
-                  <th data-i18n="log.th4">Einheiten &amp; Liter / Palette</th>
-                  <th data-i18n="log.th5">Bruttogewicht &amp; Höhe</th>
-                  <th data-i18n="log.th6">Palettentyp / Lieferung</th>
+                  <th data-i18n="log.th4">Flaschen / Palette</th>
                 </tr>
               </thead>
               <tbody id="logisticsBody"></tbody>
             </table>
           </div>
           <p class="logistics__note" data-i18n="log.shelfNote">
-            Mindesthaltbarkeit: 730 Tage (24 Monate), Restlaufzeit ab Werk
-            mindestens 700 Tage.
+            Mindesthaltbarkeit: 24 Monate ab Herstellung.
           </p>
         </div>
       </section>
@@ -845,7 +934,7 @@
               <div>
                 <h3 data-i18n="aud.2t">Gastronomie</h3>
                 <p data-i18n="aud.2p">
-                  Gleichmäßige Ergebnisse für die Gastronomie
+                  Zuverlässige Versorgung für gewerbliche Küchen
                 </p>
               </div>
             </article>
@@ -877,17 +966,19 @@
                 <p class="eyebrow" data-i18n="mkt.eyebrow">
                   Europäische Märkte
                 </p>
-                <h2 data-i18n="mkt.title">Lieferung in der EU.</h2>
+                <h2 data-i18n="mkt.title">
+                  Lieferung innerhalb der gesamten EU.
+                </h2>
                 <p class="section-copy" data-i18n="mkt.copy">
-                  Wir liefern regelmäßig in Kernmärkte der Europäischen Union –
-                  direkt aus unserem Werk in der Westukraine (EXW Westukraine)
-                  oder als Lagerware ab Dietzenbach. Weitere EU-Länder auf
-                  Anfrage.
+                  Wir liefern innerhalb der gesamten Europäischen Union – als
+                  Lagerware ab 63128 Dietzenbach oder direkt aus der Produktion
+                  in der Ukraine. Weitere Lieferziele auf Anfrage.
                 </p>
               </div>
               <div class="markets__countries" id="euCountries"></div>
               <p class="markets__other" data-i18n="mkt.otherEu">
-                Lieferung in weitere EU-Länder auf Anfrage (DAP / FCA).
+                Lieferbedingungen: EXW, FCA, DAP und DDP gemäß Incoterms® 2020
+                nach Vereinbarung.
               </p>
             </div>
 
@@ -895,27 +986,26 @@
               <p class="eyebrow" data-i18n="mkt.hubEyebrow">Logistikstruktur</p>
               <h3 data-i18n="mkt.mapTitle">Ukraine → Dietzenbach → EU.</h3>
               <p data-i18n="mkt.mapSub">
-                EXW Westukraine · Lagerware ab Dietzenbach · DAP in der EU auf
-                Anfrage
+                EXW · FCA · DAP · DDP gemäß Incoterms® 2020 nach Vereinbarung
               </p>
 
               <div class="hub-list">
                 <div class="hub-item">
-                  <span data-i18n="mkt.hub1k">Produktion (EXW)</span>
+                  <span data-i18n="mkt.hub1k">Produktion</span>
                   <strong data-i18n="mkt.hub1v"
-                    >Westukraine · 900.000 L / Monat</strong
+                    >Verbundener Produktionsbetrieb in der Ukraine</strong
                   >
                 </div>
                 <div class="hub-item">
                   <span data-i18n="mkt.hub2k">Lager in Deutschland</span>
                   <strong data-i18n="mkt.hub2v"
-                    >Dietzenbach · ab 1 Palette</strong
+                    >63128 Dietzenbach · ab 1 Palette</strong
                   >
                 </div>
                 <div class="hub-item">
                   <span data-i18n="mkt.hub3k">Vertragspartner &amp; Büro</span>
                   <strong data-i18n="mkt.hub3v"
-                    >Bad Homburg · Zernolux GmbH</strong
+                    >Bad Homburg · Zernolux Import &amp; Export GmbH</strong
                   >
                 </div>
               </div>
@@ -932,13 +1022,17 @@
               <h2 data-i18n="faq.title">Häufige Fragen, kurz beantwortet.</h2>
               <p class="section-copy" data-i18n="faq.copy">
                 Endgültige Handelskonditionen werden im individuellen Angebot
-                bestätigt.
+                und Vertrag bestätigt.
               </p>
             </div>
 
             <div class="accordion">
               <article class="accordion__item is-open">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="true"
+                >
                   <span data-i18n="faq.q1"
                     >Wie hoch ist die Mindestbestellmenge?</span
                   >
@@ -946,14 +1040,19 @@
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="faq.a1">
-                    ZernoFry-Lagerware liefern wir ab 1 Palette ab Dietzenbach.
-                    Alle 8 Formate produzieren wir auf Bestellung, Private Label
-                    ab einer kompletten LKW-Ladung (FTL).
+                    Lagerware in 63128 Dietzenbach liefern wir ab 1 Palette
+                    (Frittieröl 10 L PET sowie Sonnenblumenöl 1 L und 10 L PET).
+                    Weitere Gebinde auf Anfrage, Private Label ab 1 LKW-Ladung
+                    (FTL).
                   </p>
                 </div>
               </article>
               <article class="accordion__item">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="false"
+                >
                   <span data-i18n="faq.q2"
                     >Welche Incoterms werden unterstützt?</span
                   >
@@ -961,37 +1060,43 @@
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="faq.a2">
-                    Wir liefern nach EXW Westukraine, FCA und DAP in der EU auf
-                    Anfrage. Lagerware ist direkt ab Dietzenbach verfügbar.
+                    Wir liefern nach EXW, FCA, DAP und DDP gemäß Incoterms® 2020
+                    nach Vereinbarung innerhalb der gesamten EU. Weitere
+                    Lieferziele auf Anfrage.
                   </p>
                 </div>
               </article>
               <article class="accordion__item">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="false"
+                >
                   <span data-i18n="faq.q3"
-                    >Welche Zertifikate werden mitgeliefert?</span
+                    >Welche Qualitätsnachweise sind verfügbar?</span
                   >
                   <span class="accordion__icon">+</span>
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="faq.a3">
-                    Zu jeder Charge erhalten Sie ein Analysezertifikat (COA)
-                    sowie Ursprungsnachweise. Die ISO-Zertifikate (ISO
-                    22000:2018, ISO 9001:2015) unseres Produktionsbetriebs
-                    senden wir auf Anfrage.
+                    Unser Sonnenblumenöl wird in der Ukraine hergestellt.
+                    Verfügbare Qualitätsnachweise stellen wir Ihnen auf Anfrage
+                    zur Verfügung.
                   </p>
                 </div>
               </article>
               <article class="accordion__item">
-                <button type="button" class="accordion__trigger">
+                <button
+                  type="button"
+                  class="accordion__trigger"
+                  aria-expanded="false"
+                >
                   <span data-i18n="faq.q4">Wie lange ist das Öl haltbar?</span>
                   <span class="accordion__icon">+</span>
                 </button>
                 <div class="accordion__panel">
                   <p data-i18n="faq.a4">
-                    Die Mindesthaltbarkeit beträgt 730 Tage (24 Monate). Bei
-                    Auslieferung ab Werk garantieren wir eine Restlaufzeit von
-                    mindestens 700 Tagen.
+                    Mindesthaltbarkeit: 24 Monate ab Herstellung.
                   </p>
                 </div>
               </article>
@@ -1005,27 +1110,28 @@
           <div class="contact__grid">
             <div class="contact__side">
               <p class="eyebrow eyebrow--light" data-i18n="contact.eyebrow">
-                Lassen Sie uns sprechen
+                Kontakt
               </p>
               <h2>
-                <span data-i18n="contact.h2a">Fordern Sie Ihr</span><br />
-                <em data-i18n="contact.h2b">individuelles Angebot an.</em>
+                <span data-i18n="contact.h2a">Ihr Bedarf.</span><br />
+                <em data-i18n="contact.h2b">Unser Angebot.</em>
               </h2>
               <p data-i18n="contact.desc">
-                Lagerware ab 1 Palette ab Dietzenbach. Kontaktieren Sie unser
-                B2B-Team direkt per E-Mail, Telefon oder WhatsApp Business.
+                Senden Sie uns Ihre Anfrage mit Produkt, Gebinde, Menge und
+                Lieferort. Wir erstellen Ihnen ein individuelles Angebot.
               </p>
 
               <div class="contact__facts">
                 <span data-i18n="contact.f1"
-                  >Lieferung in der EU auf Anfrage (DAP / FCA / EXW
-                  Westukraine)</span
+                  >Lieferung innerhalb der gesamten EU (EXW / FCA / DAP /
+                  DDP)</span
                 >
                 <span data-i18n="contact.f2"
-                  >Antwort innerhalb von 1–2 Werktagen</span
+                  >Lagerware ab 1 Palette in 63128 Dietzenbach</span
                 >
                 <span data-i18n="contact.f3"
-                  >Vertrag mit einer deutschen GmbH</span
+                  >Deutsche Vertragsabwicklung über Zernolux Import &amp; Export
+                  GmbH</span
                 >
               </div>
             </div>
@@ -1061,27 +1167,25 @@
                   <span data-i18n="contact.warehouseLabel"
                     >Lager in Deutschland</span
                   >
-                  <strong data-i18n="hero.stock"
-                    >Lagerware ab Dietzenbach</strong
-                  >
+                  <strong data-i18n="hero.stock">Lager in Dietzenbach</strong>
                 </div>
               </div>
 
               <p class="contact-card__hint" data-i18n="contact.hint">
-                Für ein schnelles Angebot nennen Sie uns bitte Produkt, Format,
-                Palettenmenge sowie Lieferland und Postleitzahl.
+                Senden Sie uns Ihre Anfrage mit Produkt, Gebinde, Menge und
+                Lieferort. Wir erstellen Ihnen ein individuelles Angebot.
               </p>
 
               <div class="contact-card__actions">
-                <a href="mailto:kontakt@zernolux.de" class="btn btn--dark">
-                  <span data-i18n="contact.emailBtn">E-Mail schreiben</span>
+                <a href="mailto:kontakt@zernolux.de" class="btn btn--gold">
+                  <span data-i18n="cta.quote">Jetzt Angebot anfordern</span>
                   <span>→</span>
                 </a>
                 <a
                   href="https://wa.me/4915125363473"
                   target="_blank"
                   rel="noopener"
-                  class="btn btn--gold"
+                  class="btn btn--dark"
                 >
                   <span>WhatsApp Business</span>
                   <span>→</span>
@@ -1098,7 +1202,12 @@
         <div class="footer__top">
           <div class="footer__brand">
             <a href="#top" class="brand">
-              <img src="images/logo-green-transparent.png" alt="ZernoFry" />
+              <img
+                src="images/logo-green-transparent.webp"
+                alt="ZernoFry"
+                loading="lazy"
+                decoding="async"
+              />
             </a>
             <p data-i18n="footer.slogan">
               Sonnenblumenöl und Frittieröl. Für Profis gemacht.
@@ -1111,7 +1220,7 @@
             <a href="#packaging" data-i18n="nav.packaging">Verpackungen</a>
             <a href="#private-label" data-i18n="nav.private">Private Label</a>
             <a href="#logistics" data-i18n="nav.logistics">Logistik</a>
-            <a href="#contact" data-i18n="cta.quote">Angebot anfordern</a>
+            <a href="#contact" data-i18n="cta.quote">Jetzt Angebot anfordern</a>
           </nav>
 
           <address class="footer__col">
@@ -1122,7 +1231,7 @@
             <span>Geschäftsführer: Viktor Gamretskyi</span>
             <span>HRB 17471 · USt-ID: DE461954279</span>
             <span>Die Rappenwiesen 7, 61350 Bad Homburg v. d. Höhe</span>
-            <span data-i18n="hero.stock">Lagerware ab Dietzenbach</span>
+            <span data-i18n="hero.stock">Lager in Dietzenbach</span>
             <a href="tel:+4915125363473">+49 1512 5363473</a>
             <a href="mailto:kontakt@zernolux.de">kontakt@zernolux.de</a>
           </address>
@@ -1143,8 +1252,8 @@
               data-i18n="footer.link.privacy"
               >Datenschutzerklärung</a
             >
-            <a href="https://zernolux.de/" target="_blank" rel="noopener"
-              >zernolux.de</a
+            <a href="https://www.zernolux.de" target="_blank" rel="noopener"
+              >www.zernolux.de</a
             >
           </nav>
         </div>
@@ -1170,11 +1279,15 @@
 
         <div class="footer__bottom">
           <span
-            >Zernolux Import &amp; Export GmbH · Amtsgericht Bad Homburg v. d.
-            Höhe</span
+            >ZernoFry -
+            <em class="plain-em" data-i18n="footer.brandOf">eine Marke der</em>
+            <a href="https://www.zernolux.de" target="_blank" rel="noopener"
+              >Zernolux</a
+            >
+            Import &amp; Export GmbH.</span
           >
           <span data-i18n="footer.rights"
-            >© 2026 ZernoFry. Alle Rechte vorbehalten.</span
+            >© 2027 ZernoFry. Alle Rechte vorbehalten.</span
           >
         </div>
       </div>
@@ -1199,39 +1312,30 @@
         <div class="modal__hero">
           <div class="modal__copy">
             <p class="eyebrow" id="modalEyebrow">ZernoFry Produktlinie</p>
-            <h2 id="modalTitle">Professionelles Frittieröl</h2>
+            <h2 id="modalTitle">Professionelles Sonnenblumen-Frittieröl</h2>
             <p class="modal__desc" id="modalDesc"></p>
             <div class="modal__actions">
-              <a
-                href="#"
-                id="modalPdfBtn"
-                class="btn btn--dark btn--small"
-                target="_blank"
-                rel="noopener"
-              >
-                <span data-i18n="modal.pdf"
-                  >Spezifikation herunterladen (PDF)</span
-                >
-              </a>
               <a
                 href="#contact"
                 id="modalQuoteBtn"
                 class="btn btn--gold btn--small"
               >
-                <span data-i18n="cta.quote">Angebot anfordern</span> →
+                <span data-i18n="cta.quote">Jetzt Angebot anfordern</span> →
               </a>
             </div>
           </div>
           <div class="modal__visual" id="modalVisual">
             <img
               id="modalImg"
-              src="frying/frying%2010l.png"
+              src="frying/frying%2010l.webp"
               alt="ZernoFry Produkt"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
         <div class="modal__body">
-          <p class="eyebrow" data-i18n="modal.spec">Technische Spezifikation</p>
+          <p class="eyebrow" data-i18n="modal.spec">Produktübersicht</p>
           <table class="spec-table">
             <tbody id="modalSpecBody"></tbody>
           </table>
